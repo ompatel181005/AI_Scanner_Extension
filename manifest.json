@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Scope 1 PDF Finder",
+  "version": "0.2",
+  "description": "AI-powered Ctrl+F for finding Scope 1 emissions in PDFs.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pdfjs/pdf.mjs",
+        "pdfjs/pdf.worker.mjs"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

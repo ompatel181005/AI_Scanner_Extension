@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { margin: 0; display: flex; height: 100vh; }
+
+    #sidebar {
+      width: 30%;
+      padding: 10px;
+      overflow-y: auto;
+      background: #f3f3f3;
+      border-right: 1px solid #ccc;
+    }
+
+    .result {
+      cursor: pointer;
+      padding: 5px;
+      margin: 5px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .result:hover {
+      background: #ddd;
+    }
+
+    #pdfContainer {
+      width: 70%;
+      overflow-y: auto;
+    }
+
+    .highlight {
+      background: yellow;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="sidebar">
+    <h3>Scope 1 Matches</h3>
+    <div id="summary" style="background:#fff;border:1px solid #ddd;border-radius:6px;padding:8px;margin-bottom:8px;display:none"></div>
+    <div id="summaryActions" style="display:none;margin-bottom:8px">
+      <button id="copySummary">Copy Summary</button>
+    </div>
+    <div id="apiKeyBox">
+      <label for="geminiKey">Gemini API Key</label>
+      <input id="geminiKey" type="password" placeholder="Enter API key" style="width:100%" />
+      <div style="margin-top:8px">
+        <label for="modelSelect">Model</label>
+        <select id="modelSelect" style="width:100%">
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+          <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+        </select>
+      </div>
+      <div style="margin-top:6px">
+        <button id="saveKey">Save Key</button>
+        <button id="testKey" style="margin-left:8px">Test Key</button>
+        <button id="useDemo" style="margin-left:8px">Use Demo Results</button>
+      </div>
+      <div id="keyStatus" style="font-size:12px;color:#555;margin-top:4px"></div>
+      <div id="aiStatus" style="font-size:12px;color:#555;margin-top:4px"></div>
+      <hr/>
+    </div>
+    <div id="progress" style="font-size:12px;color:#333;margin-bottom:8px"></div>
+    <div id="results"></div>
+  </div>
+
+  <div id="pdfContainer"></div>
+
+  <!-- IMPORTANT: module script -->
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
