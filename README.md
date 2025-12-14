@@ -58,21 +58,6 @@ icons/               # Extension icons
 README.md            # This file
 ```
 
-## Convert to GitHub Repository
-
-Run these commands in PowerShell from this folder to initialize git and push to GitHub (replace placeholders):
-
-```powershell
-git init;
-git add .;
-git commit -m "Initial commit: Scope 1 PDF Finder";
-git branch -M main;
-git remote add origin https://github.com/<your-username>/<your-repo>.git;
-git push -u origin main
-```
-
-If you need a new GitHub repo, create it first on GitHub (public or private), then use the `remote add origin` URL from that repo.
-
 ## Notes
 
 - PDF.js cannot run inside the MV3 service worker; all parsing and rendering is handled in the viewer page.
